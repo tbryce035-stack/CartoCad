@@ -36,6 +36,19 @@ a.card small,button.card small{color:var(--muted);font-size:13px}
 .settings label{display:flex;gap:8px;align-items:center;color:var(--text)}
 .settings button,#inst{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer}
 #inst{display:none;margin-top:12px;background:#203d2d;color:#bff0d3;border-color:var(--green)}
+
+.hero{background:linear-gradient(135deg,#1f3b2c 0%,#17191c 60%,#2a2f36 100%);border:1px solid var(--line);border-radius:16px;padding:26px 24px;margin-bottom:22px}
+.hero h1{font-size:34px;letter-spacing:.01em}
+.hero .sub{margin:8px 0 0;max-width:620px;font-size:15px}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero .chips span{font-size:12px;color:#bff0d3;background:rgba(98,211,145,.12);border:1px solid rgba(98,211,145,.35);border-radius:999px;padding:3px 10px}
+.sect{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:24px 0 10px}
+.card{position:relative;overflow:hidden;padding-left:22px!important}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--acc,var(--green))}
+.card .ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.06);margin-bottom:10px;font-size:18px}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.35);transition:transform .12s,box-shadow .12s}
+.grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))!important;gap:16px!important}
+.howto,.settings{box-shadow:0 2px 10px rgba(0,0,0,.2)}
 </style></head><body>
 <nav class="bar" aria-label="Tools">
   <div class="brand">Carto<span>CAD</span></div>
@@ -51,19 +64,25 @@ a.card small,button.card small{color:var(--muted);font-size:13px}
 
 <main class="pane" id="home">
 <div class="wrap">
+<div class="hero">
 <h1>Carto<span>CAD</span></h1>
-<p class="sub">Pick a tool from the tabs above. Each tab stays open while you switch. Use <b>Open in new window</b> to work in two tools side by side. Once you've opened each tool with internet once, it works offline.</p>
-<div class="grid">
-<button class="card" data-go="cartocad"><b>CartoCad 8.2</b><small>CAD, survey, plan review and sheet layout. Runs entirely in your browser.</small><span class="tag">Main tool</span></button>
-<button class="card" data-go="cartomeasure"><b>CartoMeasure</b><small>Measure and mark up PDFs. Converts PDFs to Word and runs text recognition.</small><span class="tag">Needs internet the first time</span></button>
-<button class="card" data-go="designer"><b>Package Designer</b><small>Draw signs and diagrams, then export them as a CartoCad symbol package.</small></button>
-<button class="card" data-go="manual"><b>Student Training Manual</b><small>CartoCad 8.2 manual, edition 3.5.</small></button>
-<button class="card" data-go="privacy"><b>Privacy &amp; Terms</b><small>Privacy policy and terms of service.</small></button>
+<p class="sub">Survey, plat drafting, PDF measuring and reference material in one place. Pick a tool below, or open several at once with <b>Open in new window</b>.</p>
+<div class="chips"><span>Works offline after first visit</span><span>Projects stay on this device</span><span>Installable app</span></div>
 </div>
+<div class="sect">Tools</div>
+<div class="grid">
+<button class="card" data-go="cartocad" style="--acc:#62d391"><div class="ico">&#9998;</div><b>CartoCad 8.2</b><small>CAD, survey, plan review and sheet layout. Runs entirely in your browser.</small><span class="tag">Main tool</span></button>
+<button class="card" data-go="cartomeasure" style="--acc:#5aa9e6"><div class="ico">&#128207;</div><b>CartoMeasure</b><small>Measure and mark up PDFs. Converts PDFs to Word and runs text recognition.</small><span class="tag">Needs internet the first time</span></button>
+<button class="card" data-go="designer" style="--acc:#f5a524"><div class="ico">&#9635;</div><b>Package Designer</b><small>Draw signs and diagrams, then export them as a CartoCad symbol package.</small></button>
+<button class="card" data-go="manual" style="--acc:#c58af9"><div class="ico">&#128214;</div><b>Student Training Manual</b><small>CartoCad 8.2 manual, edition 3.5.</small></button>
+<button class="card" data-go="privacy" style="--acc:#9aa2ad"><div class="ico">&#128274;</div><b>Privacy &amp; Terms</b><small>Privacy policy and terms of service.</small></button>
+</div>
+<div class="sect">Getting started</div>
 <div class="howto"><b>Put it on your home screen.</b> On a phone: open this page, then use <b>Share → Add to Home Screen</b> (iPhone) or the browser menu → <b>Install app</b> / <b>Add to Home screen</b> (Android). On a computer in Chrome or Edge, use the install icon in the address bar.
 <br><br><b>Your projects stay on your device.</b> Autosave and saved templates live in this browser. Clearing the browser's site data erases them, so save project files (.json) as backups.
 <br><br><button id="inst">Install CartoCad on this device</button></div>
-<div class="settings"><b>Settings</b><label>Background <input type="color" id="bgPick" value="#17191c"></label><button id="bgReset" type="button">Reset to default</button><span>Saved on this device.</span></div>
+<div class="sect">Settings</div>
+<div class="settings"><label>Background <input type="color" id="bgPick" value="#17191c"></label><button id="bgReset" type="button">Reset to default</button><span>Saved on this device.</span></div>
 </div>
 </main>
 

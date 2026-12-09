@@ -72,4 +72,7 @@ let inputResolve=null,confirmResolve=null;function askText(title,label,def=''){r
 };
 $('openBtn').onclick=()=>{$('fileOpen').value='';$('fileOpen').click()};$('fileOpen').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(o.format!=='CartoCad-Symbol-Package'||!Array.isArray(o.symbols))throw Error('Not a CartoCad package');symbols=o.symbols.filter(s=>s&&Array.isArray(s.parts));refreshSymbols();if(symbols[0]){const s=symbols[0];parts=JSON.parse(JSON.stringify(s.parts));$('symName').value=s.name||'Symbol';$('symCat').value=s.category||'General';$('symW').value=s.width||2;$('symH').value=s.height||2;$('vbW').value=s.viewBox?.[2]||100;$('vbH').value=s.viewBox?.[3]||100}selected=-1;history=[];future=[];render();toast(`Opened ${symbols.length} symbol(s)`)}catch(err){toast(err.message)}};r.readAsText(f)};
 ['vbW','vbH'].forEach(id=>$(id).onchange=render);refreshSymbols();render();
-</script></body></html>
+</script><style>#ccHome{position:fixed;left:10px;bottom:10px;z-index:2147483000;background:#1d2024;color:#e8eaed;border:1px solid #4b4f57;border-radius:999px;padding:6px 12px;font:600 12px "Segoe UI",system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.35)}#ccHome:hover{border-color:#62d391}</style>
+<a id="ccHome" href="index.html" title="Return to the CartoCad home screen">&#8962; Home</a>
+<script>(function(){var h=document.getElementById('ccHome');h.addEventListener('click',function(e){if(window.top!==window.self){e.preventDefault();window.top.location.hash='home';}});})();</script>
+</body></html>

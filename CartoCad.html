@@ -600,6 +600,7 @@ body.tools-on-top .command-strip > .sep{margin:0 1px}
 #ccBoot .cbCount i{display:block;height:100%;width:100%;background:#d9a441;transform-origin:left;animation:ccCount var(--wait,6s) linear forwards}
 @keyframes ccCount{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 </style>
+<style>.ccSaveNotice{background:#2b2514;border-bottom:1px solid #6b5a22;color:#f3d68e;font:13px/1.4 "Segoe UI",system-ui,sans-serif;padding:5px 14px;text-align:center}.ccSaveNotice b{color:#ffe7a6}</style>
 </head>
 <body>
 <div id="ccBoot" role="dialog" aria-modal="true" aria-label="CartoCad is loading">
@@ -609,17 +610,6 @@ body.tools-on-top .command-strip > .sep{margin:0 1px}
   <div class="cbTag">Survey &amp; plat drafting · plat reader · traffic · plotting</div>
   <div class="cbBar" id="cbBar"><i></i></div>
   <div class="cbMsg" id="cbMsg">Loading the drafting engine…</div>
- </div>
- <div class="cbWarn" id="cbWarn">
-  <div class="wh"><div class="wi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8c06c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.01"/></svg></div><h2>Save your work before you leave</h2></div>
-  <p>CartoCad runs entirely inside this browser window. <b>Closing it, reloading, or leaving this page erases any work you have not saved.</b></p>
-  <ul>
-   <li>Use <b>Save JSON</b> to keep a drawing. <b>Open</b> brings it back exactly as it was.</li>
-   <li>Use <b>Plot PDF</b> or <b>Export DXF</b> for finished sheets.</li>
-   <li>Browser autosave is only a backup. It often does not survive when CartoCad is embedded in a website, in private windows, or for very large drawings.</li>
-  </ul>
-  <div class="cbCount"><i></i></div>
-  <div class="wf"><small>This reminder shows each time CartoCad opens.</small><button class="cbOk" id="cbOk" disabled>I understand (6)</button></div>
  </div>
  <div class="cbVer">CartoCad 8.2 · v1.7</div>
 </div>
@@ -643,6 +633,7 @@ body.tools-on-top .command-strip > .sep{margin:0 1px}
  <button class="top-btn" id="btnDxf" title="AutoCAD-readable DXF with layers, colors, linetypes and blocks. Open in AutoCAD and Save As DWG for a .dwg">Export DXF</button>
  <div class="avatar" title="CartoCad 8.2 v1.7">v1.7</div>
 </header>
+<div class="ccSaveNotice" role="note"><a id="ccHome" href="index.html" title="Return to the CartoCad home screen">&#8962; Home</a><b>Save your work.</b> Closing or reloading this page erases anything you haven't saved. Use <b>Save JSON</b> to keep a drawing; <b>Open</b> brings it back.</div>
 <div class="command-strip">
  <button class="annotation-mode-btn" id="btnAnnotationMode" title="Toggle model-space annotation tools">Annotation</button>
  <div class="sep"></div>
@@ -12744,23 +12735,13 @@ tb.replaceWith(groups);
 /* ======== CartoCad 8.2 v1.7: loading screen + leave-page warning ======== */
 (function(){
  const boot=document.getElementById('ccBoot'); if(!boot) return;
- const t0=performance.now(), MIN_LOAD=2300, WAIT=6;
- const msg=document.getElementById('cbMsg'), bar=document.getElementById('cbBar'), stage=document.getElementById('cbStage'), warn=document.getElementById('cbWarn'), ok=document.getElementById('cbOk');
- let stageDone=false;
- function showWarning(){
-  if(stageDone) return; stageDone=true;
-  msg.textContent='Ready'; bar.classList.add('full');
-  setTimeout(()=>{ stage.classList.add('out'); setTimeout(()=>{ stage.style.display='none'; warn.classList.add('on'); warn.style.setProperty('--wait',WAIT+'s');
-    let n=WAIT; ok.textContent='I understand ('+n+')';
-    const iv=setInterval(()=>{ n--; if(n>0){ ok.textContent='I understand ('+n+')'; } else { clearInterval(iv); ok.disabled=false; ok.textContent='I understand'; ok.focus(); } },1000);
-   },350); },450);
- }
- ok.addEventListener('click',()=>{ if(ok.disabled) return; boot.classList.add('done'); setTimeout(()=>boot.remove(),700); });
- boot.addEventListener('keydown',e=>{ if(e.key==='Enter'&&ok.disabled){ e.preventDefault(); } e.stopPropagation(); },true);
- const go=()=>setTimeout(showWarning,Math.max(0,MIN_LOAD-(performance.now()-t0)));
+ const t0=performance.now(), MIN_LOAD=2300;
+ const msg=document.getElementById('cbMsg'), bar=document.getElementById('cbBar');
+ let done=false;
+ function finish(){ if(done) return; done=true; msg.textContent='Ready'; bar.classList.add('full'); setTimeout(()=>{ boot.classList.add('done'); setTimeout(()=>boot.remove(),700); },450); }
+ const go=()=>setTimeout(finish,Math.max(0,MIN_LOAD-(performance.now()-t0)));
  if(document.readyState==='complete') go(); else window.addEventListener('load',go);
- setTimeout(()=>{ if(!stageDone) msg.textContent='Still loading… large drawing engine'; },8000);
- // keep keyboard shortcuts from reaching the drawing while the overlay is up
+ setTimeout(()=>{ if(!done) msg.textContent='Still loading… large drawing engine'; },8000);
  window.addEventListener('keydown',e=>{ if(document.getElementById('ccBoot')&&!boot.classList.contains('done')&&!boot.contains(e.target)){ e.stopPropagation(); e.preventDefault(); } },true);
 })();
 // Browser "leave this page?" confirmation whenever the drawing has unsaved changes
@@ -12768,4 +12749,6 @@ window.addEventListener('beforeunload',e=>{
  try{ if(typeof state!=='undefined'&&state&&state.dirty&&state.entities&&state.entities.length){ e.preventDefault(); e.returnValue='Leaving this page will erase unsaved work in CartoCad.'; return e.returnValue; } }catch(_){}
 });
 </script>
+<style>#ccHome{position:static;margin-right:12px;background:#1d2024;color:#e8eaed;border:1px solid #4b4f57;border-radius:999px;padding:2px 10px;font:600 12px "Segoe UI",system-ui,sans-serif;text-decoration:none;vertical-align:middle}#ccHome:hover{border-color:#62d391}</style>
+<script>(function(){var h=document.getElementById('ccHome');h.addEventListener('click',function(e){if(window.top!==window.self){e.preventDefault();window.top.location.hash='home';}});})();</script>
 </body></html>
