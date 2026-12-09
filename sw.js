@@ -1,8 +1,8 @@
 // CartoCad offline helper.
 // Everything in SHELL is saved on the first visit. Other files (the PDF engine that CartoMeasure
 // loads from jsDelivr, its fonts and character maps) are saved the first time a tool uses them.
-// Bump CACHE (for example to "cartocad-v5") when you upload new versions, so old copies are cleared.
-const CACHE = "cartocad-v5";
+// Bump CACHE (for example to "cartocad-v6") when you upload new versions, so old copies are cleared.
+const CACHE = "cartocad-v6";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png","./icon-main-192.png","./icon-main-180.png","./icon-cartomeasure-192.png","./icon-cartomeasure-180.png","./icon-cartocad-192.png","./icon-cartocad-180.png","./icon-designer-192.png","./icon-designer-180.png","./icon-manual-192.png","./icon-manual-180.png","./icon-privacy-192.png","./icon-privacy-180.png",
   "./CartoCad.html", "./CartoMeasure.html", "./Package_Designer.html", "./Training_Manual.html", "./Privacy_Terms.html"];
 const CDN = "https://cdn.jsdelivr.net/";
