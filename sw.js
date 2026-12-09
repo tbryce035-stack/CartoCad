@@ -1,0 +1,25 @@
+// CartoCad offline helper.
+// Everything in SHELL is saved on the first visit. Other files (the PDF engine that CartoMeasure
+// loads from jsDelivr, its fonts and character maps) are saved the first time a tool uses them.
+// Bump CACHE (for example to "cartocad-v2") when you upload new versions, so old copies are cleared.
+const CACHE = "cartocad-v1";
+const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png",
+  "./CartoCad.html", "./CartoMeasure.html", "./Package_Designer.html", "./Training_Manual.html", "./Privacy_Terms.html"];
+const CDN = "https://cdn.jsdelivr.net/";
+self.addEventListener("install", (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+});
+self.addEventListener("activate", (e) => {
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener("fetch", (e) => {
+  const req = e.request, url = new URL(req.url);
+  if (req.method !== "GET") return;
+  const own = url.origin === self.location.origin, cdn = req.url.startsWith(CDN);
+  if (!own && !cdn) return;
+  // Try the network first so updates arrive; keep a copy; fall back to the copy when offline.
+  e.respondWith(fetch(req).then((res) => {
+    if (res && res.ok && (res.type === "basic" || res.type === "cors")) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+    return res;
+  }).catch(() => caches.match(req, { ignoreSearch: true }).then((hit) => hit || (req.mode === "navigate" ? caches.match("./index.html") : undefined))));
+});

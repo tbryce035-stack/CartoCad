@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17191c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CartoCad"><title>CartoCad</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--bg:#17191c;--panel:#23262a;--line:#3b4149;--text:#e8eaed;--muted:#9aa2ad;--green:#62d391;--gold:#f5a524}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;padding:28px 18px 40px}
+.wrap{max-width:860px;margin:0 auto}
+h1{margin:0;font-size:28px}h1 span{color:var(--green)}
+.sub{color:var(--muted);margin:6px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+a.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;color:inherit;text-decoration:none}
+a.card:hover,a.card:focus{border-color:var(--green);outline:none}
+a.card b{display:block;font-size:17px;margin-bottom:4px}
+a.card small{color:var(--muted);font-size:13px}
+.tag{display:inline-block;margin-top:10px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.howto{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;color:var(--muted);font-size:14px}
+.howto b{color:var(--text)}
+#inst{display:none;margin-top:12px;padding:9px 12px;border-radius:8px;background:#203d2d;color:#bff0d3;border:1px solid var(--green);cursor:pointer;font:inherit}
+</style></head><body><div class="wrap">
+<h1>Carto<span>CAD</span></h1>
+<p class="sub">Open any tool below. Once you've opened each one with internet once, it works offline.</p>
+<div class="grid">
+<a class="card" href="CartoCad.html"><b>CartoCad 8.2</b><small>CAD, survey, plan review and sheet layout. Runs entirely in your browser.</small><span class="tag">Main tool</span></a>
+<a class="card" href="CartoMeasure.html"><b>CartoMeasure</b><small>Measure and mark up PDFs. Converts PDFs to Word and runs text recognition.</small><span class="tag">Needs internet the first time</span></a>
+<a class="card" href="Package_Designer.html"><b>Package Designer</b><small>Draw signs and diagrams, then export them as a CartoCad symbol package.</small></a>
+<a class="card" href="Training_Manual.html"><b>Student Training Manual</b><small>CartoCad 8.2 manual, edition 3.5.</small></a>
+<a class="card" href="Privacy_Terms.html"><b>Privacy &amp; Terms</b><small>Privacy policy and terms of service.</small></a>
+</div>
+<div class="howto"><b>Put it on your home screen.</b> On a phone: open this page, then use <b>Share → Add to Home Screen</b> (iPhone) or the browser menu → <b>Install app</b> / <b>Add to Home screen</b> (Android). On a computer in Chrome or Edge, use the install icon in the address bar.
+<br><br><b>Your projects stay on your device.</b> Autosave and saved templates live in this browser. Clearing the browser's site data erases them, so save project files (.json) as backups.
+<br><br><button id="inst">Install CartoCad on this device</button></div>
+</div>
+<script>
+let deferred=null;const btn=document.getElementById('inst');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;btn.style.display='inline-block'});
+btn.onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;btn.style.display='none'};
+if('serviceWorker' in navigator && location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
