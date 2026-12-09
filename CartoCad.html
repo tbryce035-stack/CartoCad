@@ -603,16 +603,6 @@ body.tools-on-top .command-strip > .sep{margin:0 1px}
 <style>.ccSaveNotice{background:#2b2514;border-bottom:1px solid #6b5a22;color:#f3d68e;font:13px/1.4 "Segoe UI",system-ui,sans-serif;padding:5px 14px;text-align:center}.ccSaveNotice b{color:#ffe7a6}</style>
 </head>
 <body>
-<div id="ccBoot" role="dialog" aria-modal="true" aria-label="CartoCad is loading">
- <div class="cbStage" id="cbStage">
-  <svg class="cc-logo cb-logo" viewBox="0 0 64 64" aria-label="CartoCad"><defs><linearGradient id="ccgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86e3a9"/><stop offset=".55" stop-color="#3fb26d"/><stop offset="1" stop-color="#1f7a47"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#ccgB)"/><rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.3" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="1.5"/><path d="M2 22h60M2 42h60M22 2v60M42 2v60" stroke="#0b2415" stroke-opacity=".13" stroke-width="1"/><path class="cc-trav" d="M14 44L19 17L41 13L50 33L33 51Z" fill="#0b2415" fill-opacity=".16" stroke="#0b2415" stroke-width="3" stroke-linejoin="round"/><path class="cc-north" d="M53 5.5l3.6 9.5-3.6-2.2-3.6 2.2z" fill="#0b2415"/><g class="cc-pts" fill="#fff" stroke="#0b2415" stroke-width="2"><circle cx="14" cy="44" r="3.3"/><circle cx="19" cy="17" r="3.3"/><circle cx="41" cy="13" r="3.3"/><circle cx="50" cy="33" r="3.3"/><circle cx="33" cy="51" r="3.3"/></g></svg>
-  <div class="cbName">Carto<span>Cad</span> <em>8.2</em></div>
-  <div class="cbTag">Survey &amp; plat drafting · plat reader · traffic · plotting</div>
-  <div class="cbBar" id="cbBar"><i></i></div>
-  <div class="cbMsg" id="cbMsg">Loading the drafting engine…</div>
- </div>
- <div class="cbVer">CartoCad 8.2 · v1.7</div>
-</div>
 <div id="app">
 <header>
  <div class="brand"><div class="brandmark cc17"><svg class="cc-logo " viewBox="0 0 64 64" aria-label="CartoCad"><defs><linearGradient id="ccgH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86e3a9"/><stop offset=".55" stop-color="#3fb26d"/><stop offset="1" stop-color="#1f7a47"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#ccgH)"/><rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.3" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="1.5"/><path d="M2 22h60M2 42h60M22 2v60M42 2v60" stroke="#0b2415" stroke-opacity=".13" stroke-width="1"/><path class="cc-trav" d="M14 44L19 17L41 13L50 33L33 51Z" fill="#0b2415" fill-opacity=".16" stroke="#0b2415" stroke-width="3" stroke-linejoin="round"/><path class="cc-north" d="M53 5.5l3.6 9.5-3.6-2.2-3.6 2.2z" fill="#0b2415"/><g class="cc-pts" fill="#fff" stroke="#0b2415" stroke-width="2"><circle cx="14" cy="44" r="3.3"/><circle cx="19" cy="17" r="3.3"/><circle cx="41" cy="13" r="3.3"/><circle cx="50" cy="33" r="3.3"/><circle cx="33" cy="51" r="3.3"/></g></svg></div><div><h1>Carto<span>Cad</span> 8.2</h1><small>Survey and plat drafting</small></div></div>
@@ -12733,17 +12723,6 @@ tb.replaceWith(groups);
 </script>
 <script>
 /* ======== CartoCad 8.2 v1.7: loading screen + leave-page warning ======== */
-(function(){
- const boot=document.getElementById('ccBoot'); if(!boot) return;
- const t0=performance.now(), MIN_LOAD=2300;
- const msg=document.getElementById('cbMsg'), bar=document.getElementById('cbBar');
- let done=false;
- function finish(){ if(done) return; done=true; msg.textContent='Ready'; bar.classList.add('full'); setTimeout(()=>{ boot.classList.add('done'); setTimeout(()=>boot.remove(),700); },450); }
- const go=()=>setTimeout(finish,Math.max(0,MIN_LOAD-(performance.now()-t0)));
- if(document.readyState==='complete') go(); else window.addEventListener('load',go);
- setTimeout(()=>{ if(!done) msg.textContent='Still loading… large drawing engine'; },8000);
- window.addEventListener('keydown',e=>{ if(document.getElementById('ccBoot')&&!boot.classList.contains('done')&&!boot.contains(e.target)){ e.stopPropagation(); e.preventDefault(); } },true);
-})();
 // Browser "leave this page?" confirmation whenever the drawing has unsaved changes
 window.addEventListener('beforeunload',e=>{
  try{ if(typeof state!=='undefined'&&state&&state.dirty&&state.entities&&state.entities.length){ e.preventDefault(); e.returnValue='Leaving this page will erase unsaved work in CartoCad.'; return e.returnValue; } }catch(_){}
