@@ -3,7 +3,7 @@
 <head><link rel="icon" type="image/png" href="icon-cartomeasure-192.png"><link rel="apple-touch-icon" href="icon-cartomeasure-180.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CartoMeasure v1.7</title>
+<title>CartoMeasure v1.8</title>
 
 <style>
 :root{--bg:#0f1218;--pn:#171b23;--pn2:#1f2530;--pn3:#283040;--bd:#2c3442;--tx:#e8ecf2;--mu:#8b95a7;--ac:#f5a524;--ac2:#ffc65c;--acd:#3a2c10;--ok:#22c55e;--bad:#f05252;--cy:#38bdf8;--r:8px}
@@ -221,6 +221,7 @@ label.ck input{accent-color:var(--ac);width:15px;height:15px}
         <button class="mi" id="bOcrM">Recognize text on this page (OCR)</button>
         <hr>
         <button class="mi" id="bExport">Export marked-up PDF</button>
+        <button class="mi" id="bPrint">Print current page… <kbd>Ctrl+P</kbd></button>
         <button class="mi" id="bDocxM">Convert PDF to Word (.docx)…</button>
         <button class="mi" id="bCsv">Export measurements (CSV)</button>
       </div></div>
@@ -228,6 +229,7 @@ label.ck input{accent-color:var(--ac);width:15px;height:15px}
     <div id="fileName"></div>
     <div class="find"><span style="color:var(--mu)">⌕</span><input id="findIn" placeholder="Find text  (Ctrl+F)" autocomplete="off"><span id="findInfo"></span><button id="findPrev" title="Previous (Shift+Enter)">‹</button><button id="findNext" title="Next (Enter)">›</button></div>
     <button class="tbtn" id="bOcr" title="Recognize text on this page (OCR) – makes scanned text selectable, copyable and findable">⌸ OCR</button>
+    <button class="tbtn" id="bPrintT" title="Print the page you are looking at, with your markups (Ctrl+P)">⎙ Print</button>
     <button class="tbtn" id="bDocx" title="Convert this PDF to an editable Word document (.docx) – same words, fonts and layout">⇩ Word</button>
     <div class="spacer"></div>
     <div class="menuWrap"><button class="chip warn" id="scaleChip" data-menu="mScale"><span class="lbl">Scale</span><b id="stScale">not set</b>▾</button>
@@ -326,7 +328,7 @@ label.ck input{accent-color:var(--ac);width:15px;height:15px}
     <div class="bootMsg" id="bootMsg">Loading the PDF engine…</div>
     <button class="btn" id="bootGo" style="display:none">Continue anyway</button>
   </div>
-  <div class="bootVer">v1.7</div>
+  <div class="bootVer">v1.8</div>
 </div>
 <div id="loadCard"><div class="lcIn"><svg class="logo load-logo" viewBox="24 24 464 464" aria-label="CartoMeasure"><defs><linearGradient id="g1_cartomeasure4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc04d"/><stop offset="1" stop-color="#e8890c"/></linearGradient><filter id="sh1_cartomeasure4" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#fff" flood-opacity=".35"/></filter></defs>
 <rect x="24" y="24" width="464" height="464" rx="110" fill="url(#g1_cartomeasure4)"/><rect x="32" y="32" width="448" height="448" rx="104" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="10"/>
@@ -338,11 +340,11 @@ label.ck input{accent-color:var(--ac);width:15px;height:15px}
 <input type="file" id="fProj" accept=".json,application/json" class="hide">
 <script type="module">
 /* ============================================================
-   CartoMeasure v1.7 — PDF measuring & markup (single file)
+   CartoMeasure v1.8 — PDF measuring & markup (single file)
    All geometry is stored in PDF user-space units (1/72 in).
    Screen pixels are never used for a measured value.
    ============================================================ */
-const APP = 'CartoMeasure', VER = '1.7';
+const APP = 'CartoMeasure', VER = '1.8';
 const PJ = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/';
 const CDN = {
   pdfjs: PJ + 'build/pdf.min.mjs', worker: PJ + 'build/pdf.worker.min.mjs',
@@ -1618,6 +1620,7 @@ window.addEventListener('keydown', e => {
     else if (lk === 'y') { e.preventDefault(); redo(); }
     else if (lk === 's') { e.preventDefault(); saveProject(); }
     else if (lk === 'o') { e.preventDefault(); $('fPdf').click(); }
+    else if (lk === 'p') { e.preventDefault(); printPage(); }
     else if (lk === 'f') { e.preventDefault(); $('findIn').focus(); $('findIn').select(); }
     else if (lk === 'a' && S.tool === 'textsel') { e.preventDefault(); selectAllText(); }
     else if (lk === 'c') { if (String(window.getSelection() || '').trim()) return; if (S.ts && S.ts.set.size) { e.preventDefault(); copyText(selText()); return; } const a = selAnn(); const t = a ? annValueText(a, S.pn) : (S.q && S.tool === 'quick' ? lenStr(S.q.u) : lastVal); if (t) { e.preventDefault(); copyText(t); } }
@@ -1911,6 +1914,57 @@ async function exportPdf() {
   } catch (e) { console.error(e); setStatusMsg(''); toast('Export failed: ' + e.message); }
 }
 
+/* ---------------- print current page ---------------- */
+// Renders only the page on screen (with markups) to a high-resolution image and hands it to the browser's print dialog.
+// "Actual size" sets the paper to the sheet's true size so a print at 100% keeps the drawing scale.
+async function printPage() {
+  if (!S.doc) return toast('Open a PDF first');
+  const pn = S.pn, page = await S.doc.getPage(pn), vp1 = page.getViewport({ scale: 1 }), T = vp1.transform;
+  const uu = S.uu[pn] || 1, wIn = vp1.width * uu / 72, hIn = vp1.height * uu / 72, nMarks = (S.ann[pn] || []).length;
+  const o = await dialog(`Print page ${pn} of ${S.doc.numPages}`, `
+    <label class="ck"><input type="radio" name="pfit" value="fit" checked> Fit to paper</label>
+    <label class="ck"><input type="radio" name="pfit" value="actual"> Actual size, ${fmtN(wIn, 2)}" × ${fmtN(hIn, 2)}" (keeps the drawing scale)</label>
+    <label class="ck"><input type="checkbox" id="pMarks"${nMarks ? ' checked' : ''}${nMarks ? '' : ' disabled'}> Include markups${nMarks ? ` (${nMarks})` : ' (none on this page)'}</label>
+    <div class="r">Quality <select id="pDpi"><option value="150">Draft (150 dpi)</option><option value="300" selected>High (300 dpi)</option></select></div>
+    <p class="note">For a scaled print choose <b>Actual size</b>, then set the print dialog's scale to 100% / "Actual size" and use paper that size. Measure a known dimension on the printout to confirm.</p>`,
+    [{ t: 'Cancel', v: () => null }, { t: 'Print', pri: true, v: () => ({ fit: document.querySelector('input[name=pfit]:checked').value, marks: $('pMarks').checked, dpi: +$('pDpi').value }) }]);
+  if (!o) return;
+  setStatusMsg('Preparing page for printing…');
+  let url = null;
+  try {
+    const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const maxPx = ios ? 16e6 : 40e6; // browsers refuse canvases bigger than this
+    const R = Math.min(o.dpi * uu / 72, Math.sqrt(maxPx / (vp1.width * vp1.height)));
+    const vp = page.getViewport({ scale: R }), cv = document.createElement('canvas'); cv.width = Math.ceil(vp.width); cv.height = Math.ceil(vp.height);
+    const c = cv.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, cv.width, cv.height);
+    await page.render({ canvasContext: c, canvas: cv, viewport: vp, annotationMode: pdfjs.AnnotationMode.ENABLE_STORAGE }).promise;
+    if (o.marks && nMarks) { c.save(); c.setTransform(R, 0, 0, R, 0, 0); for (const a of S.ann[pn]) drawPrims(c, prims(a, T, pn), 0.5, false); c.restore(); }
+    const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', 0.95)); cv.width = cv.height = 0;
+    if (!blob) throw new Error('page image could not be made (page too large for this browser)');
+    url = URL.createObjectURL(blob);
+    document.getElementById('cmPrint')?.remove(); document.getElementById('cmPrintCss')?.remove();
+    const land = wIn > hIn, css = document.createElement('style'); css.id = 'cmPrintCss';
+    css.textContent = '@media screen{#cmPrint{display:none!important}}' +
+      '@media print{html,body{background:#fff!important;height:auto!important;min-height:0!important;overflow:visible!important;margin:0!important;padding:0!important}' +
+      'body>*:not(#cmPrint){display:none!important}#cmPrint{display:block!important}' +
+      (o.fit === 'actual'
+        ? `@page{size:${wIn.toFixed(3)}in ${hIn.toFixed(3)}in;margin:0}#cmPrint img{display:block;width:${wIn.toFixed(3)}in;height:${hIn.toFixed(3)}in}`
+        : `@page{size:${land ? 'landscape' : 'portrait'};margin:0.25in}#cmPrint img{display:block;max-width:100%;max-height:98vh;width:auto;height:auto;margin:0 auto;object-fit:contain}`) + '}';
+    const box = document.createElement('div'); box.id = 'cmPrint';
+    const img = new Image(); img.alt = `${baseName()} page ${pn}`; img.src = url; box.appendChild(img);
+    document.head.appendChild(css); document.body.appendChild(box);
+    await (img.decode ? img.decode() : new Promise((res, rej) => { img.onload = res; img.onerror = rej; }));
+    const done = () => { window.removeEventListener('afterprint', done); box.remove(); css.remove(); URL.revokeObjectURL(url); };
+    window.addEventListener('afterprint', done);
+    setStatusMsg('');
+    window.print();
+  } catch (e) {
+    console.error(e); setStatusMsg('');
+    if (url) URL.revokeObjectURL(url);
+    toast('Print failed: ' + e.message);
+  }
+}
+
 /* ---------------- page thumbnails ---------------- */
 let thumbObs = null;
 function buildThumbs() {
@@ -2110,7 +2164,7 @@ async function runFind(dirn = 1) {
 /* help */
 function showHelp() {
   const K = [['X', 'Select text'], ['Q', 'Quick measure'], ['M', 'Distance'], ['L', 'Polyline'], ['A', 'Area'], ['G', 'Angle'], ['C', 'Count'], ['T', 'Text note'], ['K', 'Callout'], ['D', 'Cloud'], ['R', 'Rectangle'], ['W', 'Arrow'], ['F', 'Pen'], ['V', 'Select markups (when not measuring)'], ['H', 'Pan (when not measuring)'], ['H / V', 'While measuring: lock horizontal / vertical'], ['Tab', 'Quick: switch direction'],
-    ['Ctrl+C', 'Copy text / value'], ['Ctrl+A', 'Select all text'], ['Ctrl+F', 'Find text'], ['OCR button', 'Recognize text on this page'], ['Word button', 'Convert PDF to Word (.docx)'], ['Ctrl+Z / Y', 'Undo / redo'], ['Ctrl+S', 'Save markups'], ['Ctrl+O', 'Open PDF'], ['Enter', 'Finish / typed length'], ['Esc', 'Cancel / clear'], ['Del', 'Delete markup'], ['Shift', '45° steps'], ['F8', 'Ortho'], ['F3', 'Snaps on/off'], ['Z', 'Magnifier'], ['0', 'Fit page'], ['PgUp/PgDn', 'Pages'], ['Space+drag', 'Pan']];
+    ['Ctrl+C', 'Copy text / value'], ['Ctrl+A', 'Select all text'], ['Ctrl+F', 'Find text'], ['OCR button', 'Recognize text on this page'], ['Word button', 'Convert PDF to Word (.docx)'], ['Ctrl+Z / Y', 'Undo / redo'], ['Ctrl+S', 'Save markups'], ['Ctrl+P', 'Print current page'], ['Ctrl+O', 'Open PDF'], ['Enter', 'Finish / typed length'], ['Esc', 'Cancel / clear'], ['Del', 'Delete markup'], ['Shift', '45° steps'], ['F8', 'Ortho'], ['F3', 'Snaps on/off'], ['Z', 'Magnifier'], ['0', 'Fit page'], ['PgUp/PgDn', 'Pages'], ['Space+drag', 'Pan']];
   dialog('Keyboard shortcuts', `<div class="keys">${K.map(([k, d]) => `<kbd>${k}</kbd><span>${d}</span>`).join('')}</div><p class="note" style="margin-top:12px">Text: drag from a word to select along lines, drag from empty space to box-select, double-click a word, triple-click a line.</p>`, [{ t: 'Close', pri: true }]);
 }
 function loadGlobal(src, name) { return new Promise((res, rej) => { if (window[name]) return res(); const s = document.createElement('script'); s.src = src; s.onload = () => res(); s.onerror = () => rej(new Error('could not load ' + src)); document.head.appendChild(s); }); }
@@ -2551,6 +2605,7 @@ function wire() {
   $('fProj').onchange = e => { loadProject(e.target.files[0]); e.target.value = ''; };
   $('bOcr').onclick = ocrButton; $('bOcrM').onclick = ocrButton;
   $('bExport').onclick = exportPdf; $('bCsv').onclick = exportCsv;
+  $('bPrint').onclick = $('bPrintT').onclick = printPage;
   $('bDocx').onclick = docxDialog; $('bDocxM').onclick = docxDialog;
   $('bPrev').onclick = () => goPage(S.pn - 1); $('bNext').onclick = () => goPage(S.pn + 1);
   $('pageSel').onchange = e => goPage(+e.target.value);
