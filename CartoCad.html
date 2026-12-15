@@ -2,7 +2,7 @@
 <html lang="en">
 <head><link rel="icon" type="image/png" href="icon-cartocad-192.png"><link rel="apple-touch-icon" href="icon-cartocad-180.png">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>CartoCad 8.2 v2.2</title>
+<title>CartoCad 8.2 v2.3</title>
 
 <style>
 /* ---------- Tokens ---------- */
@@ -610,7 +610,7 @@ body.tools-on-top .command-strip > .sep{margin:0 1px}
 <path d="M120 400V150a30 30 0 0 1 30-30h250" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
 <g filter="url(#sh2_cartocad1)"><g stroke="#1c1c1c" stroke-linejoin="round" stroke-linecap="round"><path d="M130 330L190 150 360 120 400 300z" fill="#fff" fill-opacity=".25" stroke-width="22"/></g><g fill="#1c1c1c"><circle cx="130" cy="330" r="26"/><circle cx="190" cy="150" r="26"/><circle cx="360" cy="120" r="26"/><circle cx="400" cy="300" r="26"/></g><path d="M160 420h190" stroke="#1c1c1c" stroke-width="18" stroke-linecap="round"/></g></svg></div><div><h1>Carto<span>Cad</span> 8.2</h1><small>Survey and plat drafting</small></div></div>
  <div class="divider-vert"></div>
- <div class="doc-area"><strong id="documentName" contenteditable="true" spellcheck="false" title="Click to rename drawing">Site Development Plan</strong><span id="documentState">Untitled drawing · Browser edition · v2.2</span></div><div class="ccWarn" role="note" title="Closing or reloading erases anything you haven't saved. Use Save JSON to keep a drawing; Open brings it back.">&#9888; <b>Unsaved work is lost on reload</b><span> &middot; use Save JSON</span></div>
+ <div class="doc-area"><strong id="documentName" contenteditable="true" spellcheck="false" title="Click to rename drawing">Site Development Plan</strong><span id="documentState">Untitled drawing · Browser edition · v2.3</span></div><div class="ccWarn" role="note" title="Closing or reloading erases anything you haven't saved. Use Save JSON to keep a drawing; Open brings it back.">&#9888; <b>Unsaved work is lost on reload</b><span> &middot; use Save JSON</span></div>
  <div class="header-spacer"></div>
  <button class="top-btn" id="btnFocusCmd" title="Focus command line (Hotkey: / or :)">Command line</button>
  <div class="divider-vert"></div>
@@ -624,7 +624,7 @@ body.tools-on-top .command-strip > .sep{margin:0 1px}
  <button class="top-btn" id="btnPngIn" title="Import a PNG / JPG image into model space">Import PNG</button>
  <button class="top-btn strong" id="btnPdfOut" title="Scaled vector PDF plot">Plot PDF</button>
  <button class="top-btn" id="btnDxf" title="AutoCAD-readable DXF with layers, colors, linetypes and blocks. Open in AutoCAD and Save As DWG for a .dwg">Export DXF</button>
- <div class="avatar" title="CartoCad 8.2 v2.2">v2.2</div>
+ <div class="avatar" title="CartoCad 8.2 v2.3">v2.3</div>
 </header>
 <div class="command-strip">
  <button class="annotation-mode-btn" id="btnAnnotationMode" title="Toggle model-space annotation tools">Annotation</button>
@@ -762,7 +762,7 @@ body.tools-on-top .command-strip > .sep{margin:0 1px}
   <div class="section-border"><div class="panelhead"><h2>Layers</h2><span style="color:var(--muted);font-size:11px" id="layerTotal">9 total</span></div><div class="layer-list" id="layerList"></div><button class="new-layer" id="addLayer">New layer</button><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 8px 10px"><button class="new-layer" id="exportLayers" style="margin:0;width:100%">Export Layers</button><button class="new-layer" id="importLayers" style="margin:0;width:100%">Import Layers</button></div></div>
   <div class="section-border"><div class="panelhead"><h2>Properties</h2><span style="font-size:11px;color:var(--muted)" id="selectionCount">None</span></div><div class="selection-body" id="properties"></div></div>
   <div class="stats"><div class="stats-title">Drawing overview</div><div class="stat-grid"><div class="stat-item"><b id="entityStat">0</b><small>Total objects</small></div><div class="stat-item"><b id="layerStat" class="text-accent">0</b><small>Visible layers</small></div><div class="stat-item"><b id="lineStat">0</b><small>Linear elements</small></div><div class="stat-item"><b id="zoomStat">100%</b><small>View zoom</small></div></div></div>
-  <div class="about"><b>CartoCad 8.2 v2.2</b><div>Interactive line dimensions, 5 linetypes, ANSI hatch fills, offset, rotate, trim, scale, 3pt/center arcs, curves, SciLab-format bearing lists with closure, legal descriptions and point files, PDF plot & import (large sheets), DXF exchange.</div></div>
+  <div class="about"><b>CartoCad 8.2 v2.3</b><div>Interactive line dimensions, 5 linetypes, ANSI hatch fills, offset, rotate, trim, scale, 3pt/center arcs, curves, SciLab-format bearing lists with closure, legal descriptions and point files, PDF plot & import (large sheets), DXF exchange.</div></div>
  </aside>
 </div>
 <div class="layout-space" id="layoutSpace">
@@ -2977,7 +2977,7 @@ documentNameEl.addEventListener('blur',commitDocumentName);
 function syncUI(){
  renderLayers();renderProperties();
  if(document.activeElement!==documentNameEl)documentNameEl.textContent=state.name;
- $('documentState').textContent=`${state.dirty?'Unsaved changes':'Drawing ready'} · Browser edition · v2.2`;
+ $('documentState').textContent=`${state.dirty?'Unsaved changes':'Drawing ready'} · Browser edition · v2.3`;
  $('entityStat').textContent=state.entities.length;
  $('layerStat').textContent=state.layers.filter(l=>l.visible).length;
  $('lineStat').textContent=entStats().lines;
@@ -3864,7 +3864,7 @@ $('pdfScale').addEventListener('change',e=>{if(setManualPlotScale(e.target.value
 
 function pdfSafeText(x){const substitutions={'′':"'",'″':'"','–':'-','—':'-','‘':"'",'’':"'",'“':'"','”':'"','×':'x'};let out='';for(const ch of String(x)){let c=substitutions[ch]||ch,cp=c.codePointAt(0);if(c==='\\'||c==='('||c===')')out+='\\'+c;else if(cp>=32&&cp<=126)out+=c;else if(cp>=160&&cp<=255)out+='\\'+cp.toString(8).padStart(3,'0');else out+='?'}return out}
 function buildPDF(content,W,H,feetPerInch){
- const objs=[null,'<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>',`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 5 0 R${(window.CCF||{ref:''}).ref} >> >> /Contents 4 0 R >>`,`<< /Length ${content.length} >>\nstream\n${content}\nendstream`,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',`<< /Producer (CartoCad 8.2 v2.2) /AtlasCADFeetPerInch ${Number(feetPerInch).toPrecision(12)} >>`];
+ const objs=[null,'<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>',`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 5 0 R${(window.CCF||{ref:''}).ref} >> >> /Contents 4 0 R >>`,`<< /Length ${content.length} >>\nstream\n${content}\nendstream`,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',`<< /Producer (CartoCad 8.2 v2.3) /AtlasCADFeetPerInch ${Number(feetPerInch).toPrecision(12)} >>`];
  if(window.CCF)objs.push(...window.CCF.objs);
  let pdf='%PDF-1.4\n%CartoCad\n',offsets=[0];for(let i=1;i<objs.length;i++){offsets.push(pdf.length);pdf+=`${i} 0 obj\n${objs[i]}\nendobj\n`}
  const xref=pdf.length;pdf+=`xref\n0 ${objs.length}\n0000000000 65535 f \n`;
@@ -4627,7 +4627,7 @@ function buildMultiPagePDF(pages,W=612,H=792){
  const objs=[null],pageIds=[],contentIds=[];const fontId=3+pages.length*2;
  objs[1]='<< /Type /Catalog /Pages 2 0 R >>';objs[2]=`<< /Type /Pages /Kids [${pages.map((_,i)=>`${3+i*2} 0 R`).join(' ')}] /Count ${pages.length} >>`;
  pages.forEach((content,i)=>{const pid=3+i*2,cid=4+i*2;pageIds.push(pid);contentIds.push(cid);objs[pid]=`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 ${fontId} 0 R >> >> /Contents ${cid} 0 R >>`;objs[cid]=`<< /Length ${content.length} >>\nstream\n${content}\nendstream`});
- objs[fontId]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';const infoId=fontId+1;objs[infoId]='<< /Producer (CartoCad 8.2 v2.2 Closure Reports) >>';
+ objs[fontId]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';const infoId=fontId+1;objs[infoId]='<< /Producer (CartoCad 8.2 v2.3 Closure Reports) >>';
  let pdf='%PDF-1.4\n%CartoCad\n',offsets=[0];for(let i=1;i<objs.length;i++){offsets[i]=pdf.length;pdf+=`${i} 0 obj\n${objs[i]}\nendobj\n`}const xref=pdf.length;pdf+=`xref\n0 ${objs.length}\n0000000000 65535 f \n`;for(let i=1;i<objs.length;i++)pdf+=`${String(offsets[i]).padStart(10,'0')} 00000 n \n`;pdf+=`trailer\n<< /Size ${objs.length} /Root 1 0 R /Info ${infoId} 0 R >>\nstartxref\n${xref}\n%%EOF\n`;return new Blob([pdf],{type:'application/pdf'});
 }
 function closureReportPages(rep,index,total){
@@ -7464,7 +7464,7 @@ table{border-collapse:collapse;width:100%;font-size:11.5px;font-variant-numeric:
 .note{font-size:11px;color:#52514e;margin-top:6px}.foot{margin-top:24px;font-size:10.5px;color:#7a7974;border-top:1px solid #ecebe7;padding-top:6px}
 svg text{font-family:inherit}.rating{display:inline-block;padding:2px 8px;border-radius:10px;font-weight:650;font-size:12px;border:1px solid}
 @media print{body{background:#fff}.page{padding:0;max-width:none}h2{break-after:avoid}.fig,table{break-inside:avoid}}`;
-function rpDoc(title,body){return`<!doctype html><html><head><meta charset="utf-8"><title>${rpEsc(title)}</title><style>${RP_CSS}</style></head><body><div class="page">${body}<div class="foot">Generated by CartoCad 8.2 v2.2 on ${rpEsc(new Date().toLocaleString())}. Planning-level summary of the supplied count data; verify against the original data before use in design decisions.</div></div></body></html>`}
+function rpDoc(title,body){return`<!doctype html><html><head><meta charset="utf-8"><title>${rpEsc(title)}</title><style>${RP_CSS}</style></head><body><div class="page">${body}<div class="foot">Generated by CartoCad 8.2 v2.3 on ${rpEsc(new Date().toLocaleString())}. Planning-level summary of the supplied count data; verify against the original data before use in design decisions.</div></div></body></html>`}
 function showReport(r){
  rpCurrent=r;$('reportTitle').textContent=r.title;$('reportFrame').srcdoc=r.html;$('reportModal').classList.add('show');
  $('reportCsv').style.display=r.csv?'':'none';
@@ -9930,7 +9930,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:3px 5px;b
 #lenIn{width:110px}#toolLines,#toolLabels,#flipBtn,#sumBtn{display:none!important}#sketch{position:absolute;left:12px;bottom:12px;width:340px;background:rgba(15,23,42,.94);border:1px solid #475569;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.35);overflow:hidden;z-index:3}#skHead{display:flex;align-items:center;gap:6px;padding:5px 8px;cursor:move;font-size:12.5px;user-select:none;border-bottom:1px solid #334155}#skHead button{padding:0 7px;font-size:13px}#skCv{display:block;width:340px;height:250px;cursor:pointer;background:#0b1220}#sketch.min #skCv,#sketch.min #tbDock{display:none}#sketch.tb #skCv{display:none}#sketch:not(.tb) #tbDock{display:none}#tbDock{width:340px;max-height:250px;overflow:auto;background:#0b1220;font-size:12.5px}#tbDock table{font-size:12.5px}#tbDock tr[data-tr]{cursor:pointer}#tbDock tr[data-tr]:hover td{background:#1e3a5f}#tbDock td{padding:5px 6px}.dtab{padding:1px 8px;font-size:12px;border-radius:5px;background:transparent;border-color:transparent;color:#94a3b8}.dtab.on{background:#1e293b;border-color:#475569;color:#fff}#sketch.min{width:auto}#cmpCv{display:block;width:100%;height:230px;background:#0b1220;border-radius:6px;margin:6px 0}.cmpT td{font-size:12px;padding:4px 5px}.cmpT .mono{white-space:nowrap}#travTools{margin:4px 0 8px}#travTools button{margin:2px 3px 2px 0}#mistakeOut{margin:0 0 8px}#mistakeOut .mk{background:#0b1220;border:1px solid #7c2d12;border-radius:6px;padding:6px 8px;margin:4px 0}#ptOut td,#ptOut th{font-family:ui-monospace,Consolas,monospace;font-size:12px;text-align:right}#ptOut td:first-child,#ptOut th:first-child{text-align:left}#northBar{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#1e293b;border:1px solid #f59e0b;border-radius:8px;padding:8px 12px;display:none;box-shadow:0 4px 16px rgba(0,0,0,.4);z-index:4}#restoreBar{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#1e293b;border:1px solid #3b82f6;border-radius:8px;padding:8px 12px;display:none;box-shadow:0 4px 16px rgba(0,0,0,.4)}#keysCard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(15,23,42,.97);border:1px solid #475569;border-radius:10px;padding:14px 18px;display:none;max-height:85%;overflow:auto;font-size:12.5px}#keysCard td{padding:2px 8px;border:0}#keysCard td:first-child{color:#fbbf24;white-space:nowrap;font-family:ui-monospace,monospace}.rowb button{padding:0 4px;font-size:11px;margin:1px;line-height:16px}.rowb button.danger{background:#7f1d1d;border-color:#b91c1c}.callErr{color:#fca5a5;font-size:12px;margin-top:2px}.callNote{color:#c4b5fd;font-size:12px;margin-top:2px;white-space:pre-wrap}#multiBox{margin:8px 0;font-size:12.5px;border:1px solid #1e293b;border-radius:8px;padding:4px 6px}#multiBox .lh{color:#cbd5e1;font-weight:600;margin:2px 0 4px}#multiBox .lr{display:flex;align-items:center;gap:6px;padding:3px 2px;border-top:1px solid #1e293b}#multiBox .lr.off{opacity:.5}#multiBox .lr.cur{background:rgba(8,145,178,.08)}#multiBox .eye{width:28px;padding:0}#multiBox .tagEd{font-size:10px;color:#67e8f9;border:1px solid #0e7490;border-radius:4px;padding:0 4px}#multiBox .mc{display:inline-flex;align-items:center;gap:4px;border:1px solid #334155;border-radius:6px;padding:2px 6px;margin:2px 4px 2px 0}#multiBox .sw{width:12px;height:12px;border-radius:3px;display:inline-block}#multiBox button{padding:0 5px;font-size:11px}#multiBox a{color:#e2e8f0;font-weight:600;text-decoration:none;border-bottom:1px dotted #94a3b8}#pad{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:repeat(3,38px);grid-auto-rows:38px;gap:4px;padding:6px;background:rgba(15,23,42,.55);border-radius:10px;user-select:none}#pad button{font-size:17px;padding:0;background:rgba(30,41,59,.92);border-color:#475569}#pad button:active{background:#3b82f6}#hud{position:absolute;left:0;top:0;pointer-events:none;background:rgba(15,23,42,.9);color:#e5e7eb;border:1px solid #334155;border-radius:8px;padding:6px 9px;font-size:12.5px;line-height:1.45;max-width:380px;box-shadow:0 4px 16px rgba(0,0,0,.35);display:none;white-space:nowrap}#hud b{color:#fff}#hud .k{color:#94a3b8;font-size:11px}#hud .ok{color:#4ade80}#hud .go{color:#fbbf24}#hud .bad{color:#f87171}.legend span{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:middle}
 h3{margin:12px 0 6px;font-size:13px}aside{font-size:13.5px}#pendInfo{background:#0b1220;border-bottom:2px solid #1e3a5f;padding:10px 12px;line-height:1.6;font-size:13.5px}#pendInfo button{margin:2px 2px 2px 0}table.calls{font-size:13px}table.calls td{padding:7px 6px;border-bottom:1px solid #1f2937}table.calls tbody tr:nth-child(even) td{background:rgba(148,163,184,.04)}table.calls th{position:sticky;top:-10px;background:var(--panel);z-index:1;padding:6px}.callt{font-size:14px;color:#f1f5f9;letter-spacing:.3px}.src{color:#94a3b8;font-size:11.5px;margin-top:3px;line-height:1.45}.src .lt{color:#cbd5e1;font-family:ui-monospace,Consolas,monospace}.src .k{display:inline-block;min-width:14px;color:#64748b;font-weight:600}td.chk{white-space:nowrap;font-size:12.5px}td.chk .good,td.chk .warn,td.chk .bad,td.chk .muted{font-weight:600}td.chk button{font-size:11.5px;padding:2px 6px;margin-top:3px}#info{background:#0b1220;border-radius:6px;padding:6px 8px;margin-bottom:6px;font-size:12px;line-height:1.5}#closeSum{font-size:14px;font-weight:600;padding:6px 0}.tab{font-size:13px}.vb{cursor:pointer;color:#93c5fd;text-decoration:underline dotted}.vb:hover{color:#fff}.vsum{font-size:11px}.calc{white-space:pre-wrap;max-height:none}p{margin:6px 0}
 </style></head><body>
-<header><h1>Plat Reader <small>v3.9 · PDF → SciLab bearing list<span class="hostonly"> · in CartoCad 8.2 v2.2</span></small></h1>
+<header><h1>Plat Reader <small>v3.9 · PDF → SciLab bearing list<span class="hostonly"> · in CartoCad 8.2 v2.3</span></small></h1>
 <label class="f" title="Name used for every export (bearing list, sci-out, verification)">File name<input id="nameIn" style="width:170px" placeholder="e.g. Barkley Ranch Unit 9"></label><label class="file">Open PDF<input type="file" id="fileIn" accept="application/pdf,.pdf"></label>
 <select id="sheet" disabled><option>No file</option></select><button id="scanBtn" disabled title="Read every sheet and mark the one with the most bearings">Find plat sheet</button>
 <label class="f" title="Drawing feet per paper inch">Scale 1" =<input type="number" id="scaleIn" step="any">'</label>
@@ -11240,7 +11240,7 @@ const htmlToPdf=async(html,title)=>{
  obj(3,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
  obj(4,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
  obj(5,'<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>');
- obj(6,`<< /Producer (CartoCad 8.2 v2.2 Plat Reader) /Title (${out(ttl)}) >>`);
+ obj(6,`<< /Producer (CartoCad 8.2 v2.3 Plat Reader) /Title (${out(ttl)}) >>`);
  obj(7,'<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>');
  obj(8,'<< /Type /Font /Subtype /Type1 /BaseFont /Symbol >>');
  imgs.forEach((im,i)=>{offs[IMG0+i]=off;put(`${IMG0+i} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.b.length} >>\nstream\n`);put(im.b);put('\nendstream\nendobj\n')});
@@ -11253,12 +11253,25 @@ const htmlToPdf=async(html,title)=>{
 const savePdf=async(html,name,title)=>{try{toast('Building the PDF…',3000);const b=await htmlToPdf(html,title);dlBin(name,b,'application/pdf');toast('PDF saved: '+name,6000)}catch(e){console.error(e);toast('Could not build the PDF ('+e.message+'); saved the report as HTML instead',7000);dl(name.replace(/\.pdf$/i,'.html'),html,'text/html')}};
 const base=()=>{const t=($$('nameIn').value||'').trim()||(S.fileName||'plat').replace(/\.pdf$/i,'');return t.replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ').trim()||'plat'};
 $$('nameIn').oninput=()=>{const t=$$('nameIn').value.trim();document.title=(t?t+' · ':'')+'Plat Reader v3.9';$$('nameIn').dataset.auto=''};
-$$('expTxt').onclick=()=>{if(!S.calls.length)return toast('No calls yet');dl(base()+'_bearing_list.txt',callsText()+'\n')};
-$$('expSci').onclick=()=>{const t=$$('sciText').value;if(!t.trim())return toast('No calls yet');dl(base()+'_sci-out.txt',PR.sciRun(t).text)};
+// v4.3: exports cover every closure on the sheet
+function allClosures(){const L=(S.others||[]).filter(o=>o.calls.length).map(o=>({name:o.name,calls:o.calls,start:o.start||null,hidden:!!o.hidden}));if(S.calls.length)L.push({name:S._curName||base(),calls:S.calls,start:S.startPt||null,hidden:!!S.curHidden,cur:true});return L}
+const fileSafe=t=>String(t||'closure').replace(/[^A-Za-z0-9 ._-]+/g,'').trim().replace(/\s+/g,' ')||'closure';
+async function pickClosures(what){const L=allClosures();if(!L.length){toast('No calls yet');return null}if(L.length===1)return{list:L,sep:false};
+ const v=await uiDialog({title:what,msg:`This sheet has ${L.length} closures (${L.map(c=>c.name).join(', ')}).`,buttons:[{label:'Cancel',value:null},...(S.calls.length?[{label:'Only this one',value:'one'}]:[]),{label:'All, one file each',value:'sep'},{label:'All in one file',value:'one-file',primary:true}]});
+ if(!v)return null;if(v==='one')return{list:L.filter(c=>c.cur),sep:false};return{list:L,sep:v==='sep'}}
+const listTxt=c=>c.calls.map(x=>x.text).join('\n')+'\n';
+$$('expTxt').onclick=async()=>{const ta=$$('sciText');if(ta.style.borderColor&&ta.value.trim())applySciText();const r=await pickClosures('Export bearing list (TXT)');if(!r)return;const{list,sep}=r;
+ if(list.length===1)return dl(fileSafe(base()+(S.others&&S.others.length?' - '+list[0].name:''))+'_bearing_list.txt',listTxt(list[0]));
+ if(sep){list.forEach((c,i)=>setTimeout(()=>dl(fileSafe(base()+' - '+c.name)+'_bearing_list.txt',listTxt(c)),i*400));return toast(`${list.length} files: one bearing list per closure`)}
+ dl(fileSafe(base())+'_bearing_lists.txt',list.map(c=>`# ${c.name} (${c.calls.length} calls)\n`+listTxt(c)).join('\n'));toast('One file, each closure under a # name line (Import TXT and CartoCad skip # lines)',6000)};
+$$('expSci').onclick=async()=>{const ta=$$('sciText');if(ta.style.borderColor&&ta.value.trim())applySciText();const r=await pickClosures('Export sci-out');if(!r)return;const{list,sep}=r;const out=c=>PR.sciRun(c.calls.map(x=>x.text).join('\n')).text;
+ if(list.length===1)return dl(fileSafe(base()+(S.others&&S.others.length?' - '+list[0].name:''))+'_sci-out.txt',out(list[0]));
+ if(sep){list.forEach((c,i)=>setTimeout(()=>dl(fileSafe(base()+' - '+c.name)+'_sci-out.txt',out(c)),i*400));return toast(`${list.length} sci-out files`)}
+ dl(fileSafe(base())+'_sci-out.txt',list.map(c=>`==================== ${c.name} ====================\n`+out(c)).join('\n\n'))};
 $$('expRep').onclick=()=>{if(!S.calls.length&&!S.check.length)return toast('Nothing to report yet');
  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const L=['Plat Reader verification report',`Name,${q(base())}`,`File,${q(S.fileName)}`,`Sheet,${+$$('sheet').value+1}`,`Scale (ft per inch),${(S.k*72).toFixed(4)}`,`Plan rotation (deg),${S.rot.toFixed(4)}`,'',
   'TRAVERSE','#,call,bearing source,length source,bearing diff vs drawing (sec),length diff vs drawing (ft),status'];
- S.calls.forEach((c,i)=>{const e=c.ev||{};L.push([i+1,q(c.text.replace(/\t/g,' ')),q(e.srcB||(e.radial?'radial':'')),q(e.srcL||''),e.dS!==undefined?e.dS.toFixed(1):'',e.dL!==undefined?e.dL.toFixed(3):'',e.radial?'radial':e.measuredOnly?'measured only':e.ok===false?'CHECK':e.a?'ok':'typed/manual'].join(','))});
+ const AL=allClosures();for(const cl of AL.length?AL:[{name:base(),calls:S.calls}]){if(AL.length>1)L.push('',`CLOSURE,${q(cl.name)}`);cl.calls.forEach((c,i)=>{const e=c.ev||{};L.push([i+1,q(c.text.replace(/\t/g,' ')),q(e.srcB||(e.radial?'radial':'')),q(e.srcL||''),e.dS!==undefined?e.dS.toFixed(1):'',e.dL!==undefined?e.dL.toFixed(3):'',e.radial?'radial':e.measuredOnly?'measured only':e.ok===false?'CHECK':e.a?'ok':'typed/manual'].join(','))});}
  const t=$$('sciText').value;if(t.trim()){const r=PR.sciRun(t);L.push('',`Closure error (ft),${r.ERR.toFixed(4)}`,`Precision,1/${Math.round(r.REC)}`,`Length (ft),${r.Length.toFixed(4)}`,`Area (sq ft),${r.Area.toFixed(4)}`,`Area (acres),${r.acres.toFixed(4)}`)}
  L.push('','LABEL CROSS-CHECK (every label read vs the line it sits on)','label,bearing diff (sec),distance measured (ft),distance diff (ft),status');
  for(const r of S.check)L.push([q(r.l.text),r.bearing?r.bearing.dSec.toFixed(1):'',r.dist&&r.dist.meas!==undefined?r.dist.meas.toFixed(3):'',r.dist&&r.dist.d!==undefined?r.dist.d.toFixed(3):'',r.status].join(','));
@@ -12695,8 +12708,17 @@ async function newTraverseAsk(){
  auto.onclick=e=>{e.currentTarget.blur();autoOn=!autoOn;autoSig=null;try{localStorage.setItem('cartocad.platreader.autosend',autoOn?'1':'0')}catch(err){}autoShow();
   if(autoOn){autoTick();toast(S.calls.length?'Auto-send on: the Bearing List now follows these calls':'Auto-send on: calls go to the Bearing List as you add them')}else toast('Auto-send off')};
  autoShow();setInterval(autoTick,500);
- send.onclick=()=>{const p=pack();if(p)post({t:'calls',draw:false,...p})};
- draw.onclick=()=>{const p=pack();if(p)post({t:'calls',draw:true,...p})};
+ // v4.3: several closures — send one, or draw them all, each from its own start point
+ function packOf(c){const text=c.calls.map(x=>x.text).join('\n');let r=null;try{const q=PR.sciRun(text);r={err:q.ERR,prec:q.REC,len:q.Length}}catch(e){}
+  let start=c.start?c.start.slice(0,2):null,startSrc=c.start?'start point':'';if(!start){try{const g=ghostOf(c.calls,null);if(g&&g.anchor){start=g.anchor.slice(0,2);startSrc='start of call 1'}}catch(e){}}
+  return{text,n:c.calls.length,name:c.name,r,start,startSrc,startFt:start?[start[0]*S.k,start[1]*S.k]:null,file:S.fileName||'',sheet:S.sheetIdx|0,rot:S.rot||0}}
+ async function sendAsk(draw){const L=allClosures();if(L.length<2){const p=pack();if(p)post({t:'calls',draw,...p});return}
+  const v=await uiDialog({title:draw?'Send & draw':'Send to Bearing List',msg:draw?`This sheet has ${L.length} closures. CartoCad can draw them all, each from its own start point (the Bearing List keeps the last one).`:`This sheet has ${L.length} closures. The Bearing List holds one traverse at a time.`,
+   buttons:[{label:'Cancel',value:null},...(S.calls.length?[{label:`Only "${S._curName||'this one'}"`,value:'one',primary:!draw}]:[]),...(draw?[{label:'Only the shown ones',value:'vis'},{label:`Draw all ${L.length}`,value:'all',primary:true}]:[])]});
+  if(!v)return;if(v==='one'){const p=pack();if(p)post({t:'calls',draw,...p});return}
+  const items=L.filter(c=>v==='all'||!c.hidden).map(packOf);if(!items.length)return toast('Every closure is hidden');post({t:'callsMulti',draw:true,items})}
+ send.onclick=()=>sendAsk(false);
+ draw.onclick=()=>sendAsk(true);
  // a PDF from CartoCad opens on the sheet CartoCad imported; calls that arrive meanwhile wait for it
  let loadP=null;
  function openBuf(buf,name,page){
@@ -13001,6 +13023,15 @@ function placeStart(info){
  if(Math.abs(Math.atan2(Math.sin((rot-na)*Math.PI/180),Math.cos((rot-na)*Math.PI/180)))>0.01*Math.PI/180)w=` Plat Reader’s plan rotation is ${rot.toFixed(4)}° but CartoCad’s north is ${na.toFixed(4)}°, so the drawn calls will not lie on the sheet until the north arrow matches (NORTH ${rot.toFixed(4)}).`;
  return`Start point placed at E ${E.toFixed(3)}, N ${N.toFixed(3)} (Plat Reader’s ${info.startSrc||'start point'}).`+w;
 }
+// v2.3: several closures from Plat Reader — each into the Bearing List with its own start point, drawn one after another
+async function drawMany(items){const ta=$('bearingListText'),stI=$('bearingListStart'),b=$('bearingListDraw');if(!ta||!b||!items.length)return;
+ close();$('bearingListModal').classList.add('show');const notes=[];let drawn=0;
+ for(const it of items){ta.value=it.text;ta.dispatchEvent(new Event('input',{bubbles:true}));ta.dispatchEvent(new Event('change',{bubbles:true}));
+  let msg=placeStart(it);if(!/^Start point placed/.test(msg)){if(!window.ccPdfImport&&it.startFt){stI.value=`${it.startFt[0].toFixed(4)},${it.startFt[1].toFixed(4)}`;msg='placed from Plat Reader’s scale (no PDF imported here)'}else{stI.value='';msg='no start point — drawn from the last point'}}
+  try{b.click();drawn++}catch(e){msg='could not draw: '+e.message}notes.push(`${it.name}: ${it.n} calls${it.r&&Number.isFinite(it.r.err)?`, error ${it.r.err.toFixed(4)} ft`:''} — ${msg.replace(/^Start point placed at /,'start ')}`);
+  await new Promise(r=>setTimeout(r,150))}
+ const s=$('bearingListStatus');if(s)s.textContent=`Plat Reader drew ${drawn} closure${drawn===1?'':'s'}: `+notes.join(' · ')+' The Bearing List now shows the last one.';
+ if(typeof toast==='function')toast(`${drawn} closures from Plat Reader drawn`)}
 function setList(text,draw,info){
  const ta=$('bearingListText');if(!ta)return;
  if(info&&info.quiet){ // Auto-send: update in the background, leave the reader open
@@ -13026,6 +13057,7 @@ window.addEventListener('message',ev=>{
  else if(m.t==='wantPdf')sendPdf(true);
  else if(m.t==='wantCalls'){const t=($('bearingListText')||{}).value||'';if(!t.trim()){toast('The Bearing List is empty');return}post(callsMsg(t))}
  else if(m.t==='calls')setList(m.text,!!m.draw,m);
+ else if(m.t==='callsMulti')drawMany(m.items||[]);
  else if(m.t==='download'&&typeof ccDownload==='function')ccDownload(m.name,m.buf?new Blob([m.buf],{type:m.type||'application/pdf'}):m.txt,m.type);
 });
 // entry points
@@ -13116,7 +13148,7 @@ tb.replaceWith(groups);
 })();
 </script>
 <script>
-/* ======== CartoCad 8.2 v2.2: loading screen + leave-page warning ======== */
+/* ======== CartoCad 8.2 v2.3: loading screen + leave-page warning ======== */
 // Browser "leave this page?" confirmation whenever the drawing has unsaved changes
 window.addEventListener('beforeunload',e=>{
  try{ if(typeof state!=='undefined'&&state&&state.dirty&&state.entities&&state.entities.length){ e.preventDefault(); e.returnValue='Leaving this page will erase unsaved work in CartoCad.'; return e.returnValue; } }catch(_){}
